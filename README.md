@@ -10,11 +10,11 @@ An effective controller relies on an accurate mathematical model of the plant, s
 
 The algorithm was implemented in C++. It incorporates the system's mathematical model and applies a neural network to predict the drone's behavior. In general terms, the model is expressed as follows (Mercado-Velázquez et al., 2025):
 
-$ X_{i,k+1} = f_i(X_{i,k}) + g_i(X_{i,k})u_{i,k} $
+$$ X_{i,k+1} = f_i(X_{i,k}) + g_i(X_{i,k})u_{i,k} $$
 
 Where:
 
-- \(\chi_{i,k}\in\mathbb{R}^{n}\) is the current state vector representing the drone's position.
+- $X_{i,k} \in \mathbb{R}$ is the current state vector representing the drone's position.
 - \(u_{i,k}\in\mathbb{R}\) is the control action input.
 - \(f_i(\cdot)\) and \(g_i(\cdot)\) are the drone functions approximated by the RHONNs.
 
