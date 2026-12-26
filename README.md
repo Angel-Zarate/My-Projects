@@ -10,9 +10,7 @@ An effective controller relies on an accurate mathematical model of the plant, s
 
 The algorithm was implemented in C++. It incorporates the system's mathematical model and applies a neural network to predict the drone's behavior. In general terms, the model is expressed as follows (Mercado-Velázquez et al., 2025):
 
-\[
-\chi_{i,k+1}=f_i(\chi_{i,k})+g_i(\chi_{i,k})u_{i,k}
-\]
+$ X_(i,k+1) = f_i(X_(i,k) + g_i(X_(i,k)u_(i,k))) $
 
 Where:
 
