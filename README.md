@@ -14,7 +14,7 @@ $$ X_{i,k+1} = f_i(X_{i,k}) + g_i(X_{i,k})u_{i,k} $$
 
 Where:
 
-- $X_{i,k} \in \mathbb{R}$ is the current state vector representing the drone's position.
+- $X_{i,k} \in \mathbb{R^n}$ is the current state vector representing the drone's position.
 - \(u_{i,k}\in\mathbb{R}\) is the control action input.
 - \(f_i(\cdot)\) and \(g_i(\cdot)\) are the drone functions approximated by the RHONNs.
 
