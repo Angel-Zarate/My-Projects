@@ -15,8 +15,8 @@ $$ X_{i,k+1} = f_i(X_{i,k}) + g_i(X_{i,k})u_{i,k} $$
 Where:
 
 - $X_{i,k} \in \mathbb{R^n}$ is the current state vector representing the drone's position.
-- \(u_{i,k}\in\mathbb{R}\) is the control action input.
-- \(f_i(\cdot)\) and \(g_i(\cdot)\) are the drone functions approximated by the RHONNs.
+- $U_{i,k} \in \mathbb{R}$ is the control action input.
+- $f_i(),g_i()$ are the drone functions approximated by the RHONNs.
 
 To estimate the drone's current and future behavior, two neural networks were implemented as follows (Mercado-Velázquez et al., 2025):
 
