@@ -16,17 +16,11 @@ Where:
 
 - $X_{i,k} \in \mathbb{R^n}$ is the current state vector representing the drone's position.
 - $U_{i,k} \in \mathbb{R}$ is the control action input.
-- $f_i(),g_i()$ are the drone functions approximated by the RHONNs.
+- $f_i(...),g_i(...)$ are the drone functions approximated by the RHONNs.
 
 To estimate the drone's current and future behavior, two neural networks were implemented as follows (Mercado-Velázquez et al., 2025):
 
-\[
-\hat{x}_{i,k+1}^{j}
-=
-W_{i,k}^{j}z_i^{j}(\chi_k,u_k)
-+
-(W_i^{j})^{T}\psi_i^{j}(\chi_{i,k},u_{i,k})
-\]
+$$ {x_{i,k+1}}^j = {W_{i,k}}^j z_i(X_k,U_k) + {W_i}^j {\phi_i}^j(X_{i,k},u_{i,k}) $$
 
 Where:
 
