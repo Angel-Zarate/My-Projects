@@ -20,46 +20,19 @@ Where:
 
 To estimate the drone's current and future behavior, two neural networks were implemented as follows (Mercado-Velázquez et al., 2025):
 
-$$ {x_{i,k+1}}^j = {W_{i,k}}^j z_i(X_k,U_k) + {W_i}^j {\phi_i}^j(X_{i,k},u_{i,k}) $$
+$$ {x_{i,k+1}}^j = {W_{i,k}}^j z_i(X_k,U_k) + {W_i}^j {\psi_i}^j(X_{i,k},u_{i,k}) $$
 
 Where:
 
-- \(W_{i,k}^{j}\) represents the adaptive weights trained at the current time step.
-- \((W_i^{j})^{T}\) is the transpose of \(W_i^{j}\).
-- \(\psi_i^{j}\) is the vector of linear or nonlinear basis functions of the state and inputs at the given time step.
-- \(\hat{x}_{i,k+1}^{j}\) is the predicted state component.
-- \(\chi_k\) is the current state of the plant.
+- ${W_{i,k}}^j$ represents the adaptive weights trained at the current time step.
+- ${W_i}^j$ is the transpose of \(W_i^{j}\).
+- ${\psi_i}^j$ is the vector of linear or nonlinear basis functions of the state and inputs at the given time step.
+- ${x_{i,k+1}}^j$ is the predicted state component.
+- $X_k$ is the current state of the plant.
 
 The Extended Kalman Filter (EKF) is used to update the synaptic weights, allowing the neurons to adapt as time progresses (Mercado-Velázquez et al., 2025). For each state component, the update equations are:
 
-\[
-K_{i,k}^{j}
-=
-P_{i,k}^{j}H_{i,k}^{j}
-\left[
-R_{i,k}^{j}
-+
-(H_{i,k}^{j})^{T}P_{i,k}^{j}H_{i,k}^{j}
-\right]^{-1}
-\]
-
-\[
-w_{i,k+1}^{j}
-=
-w_{i,k}^{j}
-+
-\eta_{i,k}^{j}K_{i,k}^{j}e_{i,k}^{j}
-\]
-
-\[
-P_{i,k+1}^{j}
-=
-P_{i,k}^{j}
--
-K_{i,k}^{j}H_{i,k}^{j}P_{i,k}^{j}
-+
-Q_{i,k}^{j}
-\]
+$$ {K_{i,k}^j} = P_{i,k}^j H_{i,k}^j[R_{i,k}^j + H_{i,k}^{jT} P_{i,k}^j H_{i,k}^j]^-1 $$
 
 Where:
 
